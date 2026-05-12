@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="XeFoxis works on social network scraping, predictive models, search systems, and recommendation engines.">
+		<meta name="keywords" content="social network scraping, predictive modeling, search engine, recommendation engine, data engineering, machine learning">
+		<meta name="author" content="XeFoxis">
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<meta name="theme-color" content="#f7f1e3">
+		<link rel="canonical" href="https://foxchan.net/">
+		<meta property="og:type" content="profile">
+		<meta property="og:url" content="https://foxchan.net/">
+		<meta property="og:title" content="XeFoxis | Data Engineer">
+		<meta property="og:description" content="Social network scraping, predictive modeling, search, and recommendations.">
+		<meta property="og:site_name" content="XeFoxis">
+		<meta property="twitter:card" content="summary">
+		<meta property="twitter:title" content="XeFoxis | Data Engineer">
+		<meta property="twitter:description" content="Social network scraping, predictive modeling, search, and recommendations.">
+		<title>XeFoxis</title>
+		<style>
+			:root {
+				--bg: #f7f1e3;
+				--panel: #fffdf7;
+				--ink: #1e2430;
+				--muted: #4e5968;
+				--accent: #b4402f;
+				--accent-soft: #d3a55b;
+				--line: #b8aa8a;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: "MS PGothic", "Yu Gothic", Verdana, sans-serif;
+				color: var(--ink);
+				background:
+					repeating-linear-gradient(
+						45deg,
+						#fdf9ee 0,
+						#fdf9ee 12px,
+						#f8f0dc 12px,
+						#f8f0dc 24px
+					),
+					linear-gradient(180deg, #fffaf0 0%, var(--bg) 100%);
+				min-height: 100vh;
+				display: flex;
+				justify-content: center;
+				padding: 24px;
+			}
+
+			main {
+				width: 100%;
+				max-width: 820px;
+				background: var(--panel);
+				border: 3px double var(--line);
+				padding: 12px;
+				box-shadow: 6px 6px 0 rgba(56, 39, 17, 0.18);
+			}
+
+			.header-box,
+			.section-box,
+			.footer-box {
+				background: #fff;
+				border: 1px solid var(--line);
+				padding: 14px;
+				margin: 8px;
+			}
+
+			.header-box {
+				background:
+					linear-gradient(90deg, rgba(212, 165, 91, 0.16) 0%, rgba(180, 64, 47, 0.1) 100%),
+					#fff;
+			}
+
+			h1,
+			h2,
+			h3 {
+				font-family: "Yu Mincho", "MS Mincho", "Times New Roman", serif;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(2rem, 4.5vw, 2.8rem);
+				line-height: 1.1;
+			}
+
+			.tagline {
+				margin: 6px 0 0;
+				color: var(--muted);
+			}
+
+			.banner {
+				font-size: 0.78rem;
+				color: #fff;
+				background: var(--accent);
+				padding: 6px 10px;
+				border: 1px solid #8f2f23;
+				margin-bottom: 10px;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				font-family: "Consolas", "MS Gothic", monospace;
+			}
+
+			h2 {
+				margin: 0 0 10px;
+				font-size: 1.15rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #8e3025;
+			}
+
+			p {
+				margin: 0;
+				line-height: 1.7;
+			}
+
+			ul {
+				margin: 0;
+				padding-left: 20px;
+				line-height: 1.8;
+			}
+
+			.profile-grid {
+				display: grid;
+				grid-template-columns: 1.2fr 0.8fr;
+				gap: 4px;
+			}
+
+			.kv {
+				display: grid;
+				grid-template-columns: 120px 1fr;
+				gap: 6px;
+				font-size: 0.95rem;
+				margin-top: 10px;
+			}
+
+			.kv dt {
+				font-weight: bold;
+				color: #354152;
+			}
+
+			.kv dd {
+				margin: 0;
+			}
+
+			.links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 14px;
+			}
+
+			.links a {
+				color: #8e3025;
+				text-decoration: none;
+				border-bottom: 1px dotted currentColor;
+			}
+
+			.links a:hover {
+				color: #5f2019;
+			}
+
+			.quick-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 12px;
+			}
+
+			.quick-link {
+				display: inline-block;
+				padding: 4px 10px;
+				font-size: 0.82rem;
+				color: #5f2019;
+				background: #fff4dd;
+				border: 1px solid var(--accent-soft);
+				text-decoration: none;
+				box-shadow: 1px 1px 0 rgba(95, 32, 25, 0.2);
+			}
+
+			.quick-link:hover {
+				background: #ffeec8;
+			}
+
+			.email-link[data-ready="false"] {
+				cursor: default;
+				opacity: 0.8;
+			}
+
+			.badge-list {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 12px;
+			}
+
+			.badge {
+				font-size: 0.8rem;
+				padding: 3px 8px;
+				background: #fff4dd;
+				border: 1px solid var(--accent-soft);
+				white-space: nowrap;
+			}
+
+			.project-list li {
+				margin-bottom: 8px;
+			}
+
+			.project-title {
+				font-weight: bold;
+			}
+
+			.footer-box {
+				font-size: 0.82rem;
+				color: var(--muted);
+				text-align: center;
+			}
+
+			@media (max-width: 720px) {
+				body {
+					padding: 12px;
+				}
+
+				main {
+					padding: 8px;
+				}
+
+				.profile-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.kv {
+					grid-template-columns: 1fr;
+					gap: 2px;
+				}
+			}
+		</style>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "XeFoxis",
+				"jobTitle": "Data Engineer",
+				"description": "Works on social network scraping, predictive models, search systems, and recommendation engines.",
+				"url": "https://foxchan.net/",
+				"sameAs": [
+					"https://github.com/XeFoxis"
+				],
+				"knowsAbout": [
+					"Web Scraping",
+					"Predictive Modeling",
+					"Search Relevance",
+					"Recommendation Systems"
+				]
+			}
+		</script>
+		<script>
+			document.addEventListener("DOMContentLoaded", () => {
+				const address = [120, 101, 110, 105, 97, 64, 102, 111, 120, 99, 104, 97, 110, 46, 110, 101, 116]
+					.map((code) => String.fromCharCode(code))
+					.join("");
+
+				document.querySelectorAll(".email-link").forEach((link) => {
+					link.href = `mailto:${address}`;
+					link.textContent = link.dataset.label || "Email";
+					link.dataset.ready = "true";
+				});
+			});
+		</script>
+	</head>
+	<body>
+		<main itemscope itemtype="https://schema.org/Person">
+			<header class="header-box">
+				<div class="banner">foxchan.net :: notes, data work, contact</div>
+				<h1 itemprop="name">XeFoxis</h1>
+				<p class="tagline" itemprop="jobTitle">Data engineering, scraping, prediction, and search</p>
+				<div class="quick-links" aria-label="Quick contact links">
+					<a class="quick-link email-link" data-ready="false" data-label="Email" href="#contact">Email</a>
+					<a class="quick-link" rel="me" href="https://github.com/XeFoxis">GitHub Profile</a>
+				</div>
+				<dl class="kv">
+					<dt>Usually working on</dt>
+					<dd itemprop="knowsAbout">social data, ranking, recommendations, prediction</dd>
+					<dt>Location</dt>
+					<dd>remote</dd>
+				</dl>
+			</header>
+
+			<div class="profile-grid">
+				<section class="section-box" id="about" aria-labelledby="about-title">
+					<h2 id="about-title">About</h2>
+					<p itemprop="description">
+						I work on the unglamorous middle of data systems: collecting social
+						data, cleaning it until it is usable, and building models or search
+						logic on top of it. The useful part is usually not the scrape by itself,
+						but the signal you can get after the noise is gone.
+					</p>
+					<div class="badge-list" aria-label="Core specialties">
+						<span class="badge">scraping</span>
+						<span class="badge">data cleanup</span>
+						<span class="badge">models</span>
+						<span class="badge">search</span>
+					</div>
+				</section>
+
+				<section class="section-box" id="skills" aria-labelledby="skills-title">
+					<h2 id="skills-title">Things I do</h2>
+					<ul itemprop="knowsAbout">
+						<li>Write collectors for profiles, timelines, posts, and graph edges</li>
+						<li>Turn rough activity data into features that models can use</li>
+						<li>Build ranking logic for search results and recommendation feeds</li>
+						<li>Check whether a model is helping, drifting, or just looking impressive</li>
+					</ul>
+				</section>
+			</div>
+
+			<section class="section-box" id="work-notes" aria-labelledby="work-notes-title">
+				<h2 id="work-notes-title">Work Notes</h2>
+				<ul class="project-list">
+					<li><span class="project-title">Scraping:</span> I care about repeatable collection, boring validation, and not letting small page changes quietly ruin a dataset.</li>
+					<li><span class="project-title">Prediction:</span> I like models that can be explained well enough to debug when the numbers stop making sense.</li>
+					<li><span class="project-title">Search and recommendations:</span> Retrieval first, ranking second, measurement always. Relevance work gets bad fast without feedback loops.</li>
+				</ul>
+			</section>
+
+			<section class="section-box" id="contact" aria-labelledby="contact-title">
+				<h2 id="contact-title">Contact</h2>
+				<p class="links">
+					<a class="email-link" data-ready="false" data-label="Email me" href="#">Email me</a>
+					<a itemprop="sameAs" rel="me" href="https://github.com/XeFoxis">GitHub</a>
+				</p>
+				<noscript>email: xenia [at] foxchan [dot] net</noscript>
+			</section>
+
+			<footer class="footer-box">
+				<p>Last updated: May 2026 // foxchan.net</p>
+			</footer>
+		</main>
+	</body>
+</html>
